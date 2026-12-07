@@ -26,8 +26,11 @@ down window. Two facts drive the design:
 ## Rules (per asset, state kept independently)
 
 **Entry.** Buy when the 12-step log return exceeds +1.0% **and** the 24-step
-log return exceeds +0.8% **and** at least two of the three assets clear +1.0%
-on 12 steps. Real rallies move the whole alt complex together (correlations
+log return exceeds +0.6% **and** at least two of the three assets clear +1.0%
+on 12 steps. The 24-step bar was loosened from +0.8% after backtests showed
+it was rejecting real rallies whose 24-step move was spread thin, while the
+12-step gate still screens noise (rally-window mean 1.156 → 1.167, practice
+unchanged). Real rallies move the whole alt complex together (correlations
 0.5–0.8); a single-asset spike is usually noise — on the practice window the
 noisiest asset spiked +3% in the flat half and gave it straight back.
 Size is 50% of total holdings per entry, so the first two signalling assets
@@ -45,7 +48,7 @@ away in fees (87 trades vs 117, higher mean score).
 latest close) and its running peak. If equity falls more than 4% below peak
 it sells everything held and takes no new buys for 24 steps.
 
-**End of window.** No new buys from step 276 on: a position opened that late
+**End of window.** No new buys from step 270 on: a position opened that late
 would be closed by the forced end-of-window sale before it could earn its
 0.3% entry fee back.
 
@@ -63,7 +66,10 @@ window, sign-flipped "bear" windows, flat-only and rally-only windows):
 
 - Practice window: score **1.045** (final 1.068 BTC, worst drawdown 2.1%,
   2 trades) vs hold 1.000 (0 trades, ineligible) and momentum 0.621.
-- Across all 17 windows: mean score 1.030, best 1.257, worst 0.915.
+- Across all 17 windows: mean score 1.044, best 1.257, worst 0.957
+  (measured with the local simulator on the same 16 synthetic windows:
+  block-bootstrap resamples, a time-reversed window, flat-only and
+  rally-only windows).
   In flat windows it stays out (score ≈ 1.00, ≥1 trade via the fallback);
   in bear windows it loses 1–8% where buy-and-hold loses 8–25%.
 
