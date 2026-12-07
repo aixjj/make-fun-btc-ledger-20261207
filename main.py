@@ -33,7 +33,9 @@ ASSETS = ("ETH", "SOL", "RAY")
 
 # --- strategy parameters (see STRATEGY.md for why each is what it is) ---
 ENTRY_R12 = 0.010      # 12-step log return to enter
-ENTRY_R24 = 0.008      # 24-step log return to enter
+ENTRY_R24 = 0.006      # 24-step log return to enter (was 0.008: the slower
+                       # filter was rejecting real rallies whose 24-step move
+                       # was spread thin; the 12-step gate still screens noise)
 CONFIRM_R12 = 0.010    # another asset must also clear this 12-step return
 CONFIRM_N = 2          # ... at least this many assets in total
 BUY_PCT = 50           # percent of total holdings per entry
@@ -42,7 +44,9 @@ EXIT_R24 = -0.010      # 24-step log return to exit
 STOP_PCT = 0.05        # sell when the close falls this far below entry close
 BRAKE_PCT = 0.04       # sell everything when equity falls this far off its peak
 BRAKE_COOLDOWN = 24    # steps with no new buys after a brake exit
-LAST_BUY_STEP = 276    # no new buys from this step on (end-of-window forced sale)
+LAST_BUY_STEP = 270    # no new buys from this step on (was 276: a position
+                       # opened this late has too few steps left to earn back
+                       # its 0.3% entry fee before the forced end sale)
 FB_STEP = 240          # eligibility fallback: no filled trade yet by here...
 FB_R12 = 0.005         # ... accept a single-asset signal this strong...
 FB_STEP2 = 270         # ... or by here, this strong...
